@@ -310,15 +310,15 @@ class XModuleMixin(XModuleFields, XBlock):
 
     @property
     def course_id(self):
-        return self.location.course_key
+        return self.context_key
 
     @property
     def category(self):
-        return self.scope_ids.block_type
+        return self.usage_key.block_type
 
     @property
     def location(self):
-        return self.scope_ids.usage_id
+        return self.usage_key
 
     @location.setter
     def location(self, value):
@@ -330,7 +330,7 @@ class XModuleMixin(XModuleFields, XBlock):
 
     @property
     def url_name(self):
-        return block_metadata_utils.url_name_for_block(self)
+        return self.usage_key.block_id
 
     @property
     def display_name_with_default(self):
